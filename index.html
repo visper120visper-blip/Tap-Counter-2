@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- These are the Search Engine Tags (SEO) so your page pops up on Google -->
+    <meta name="description" content="A peaceful Islamic webpage for daily Dhikr (remembrance of Allah). Use our free online Tasbeeh counter.">
+    <meta name="keywords" content="Muslim, Islam, Dhikr, Tasbeeh, Counter, Prayer, Islamic Website, Subhanallah, Alhamdulillah, Allahu Akbar, Peace">
+    <meta name="author" content="Your Name">
+    
+    <title>Daily Dhikr | Islamic Tasbeeh</title>
+
+    <!-- Tailwind CSS to make the website look beautiful -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom colors for our Islamic theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-emerald-50 text-gray-800 font-sans min-h-screen flex flex-col items-center justify-between p-4">
+
+    <!-- Header Section -->
+    <header class="text-center mt-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-2">
+            As-salamu alaykum
+        </h1>
+        <p class="text-lg text-emerald-700">
+            Welcome to your peaceful space for daily remembrance.
+        </p>
+    </header>
+
+    <!-- Main Feature: Tasbeeh (Dhikr) Counter -->
+    <main class="flex-1 flex flex-col items-center justify-center w-full max-w-md my-10">
+        <div class="bg-white shadow-xl rounded-3xl p-8 w-full text-center border-t-4 border-emerald-600">
+            
+            <h2 class="text-2xl font-semibold text-gray-700 mb-6">Tasbeeh Counter</h2>
+            
+            <!-- What to say drop-down -->
+            <div class="mb-6">
+                <select id="dhikrType" class="w-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-lg rounded-lg focus:ring-emerald-600 focus:border-emerald-600 block p-2.5 text-center font-medium">
+                    <option value="Subhanallah">Subhanallah (سبحان الله)</option>
+                    <option value="Alhamdulillah">Alhamdulillah (الحمد لله)</option>
+                    <option value="Allahu Akbar">Allahu Akbar (الله أكبر)</option>
+                    <option value="Astaghfirullah">Astaghfirullah (أستغفر الله)</option>
+                </select>
+            </div>
+
+            <!-- The Number Display -->
+            <div class="bg-emerald-900 text-white text-6xl font-bold py-8 rounded-2xl mb-8 shadow-inner">
+                <span id="countDisplay">0</span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-col items-center gap-4">
+                <!-- Big Tap Button -->
+                <button id="tapBtn" class="w-32 h-32 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-full shadow-lg transform transition active:scale-95 flex items-center justify-center text-3xl font-bold cursor-pointer">
+                    TAP
+                </button>
+
+                <!-- Reset Button -->
+                <button id="resetBtn" class="mt-4 px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-semibold transition">
+                    Reset Counter
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with Visitor Count -->
+    <footer class="w-full text-center pb-6 flex flex-col items-center gap-4">
+        <p class="text-sm text-gray-500">May Allah accept your prayers.</p>
+        
+        <!-- Visitor Counter Badge -->
+        <div class="flex flex-col items-center bg-white p-3 rounded-xl shadow-sm border border-emerald-100">
+            <span class="text-xs text-gray-500 font-bold mb-1 uppercase tracking-wider">Page Views</span>
+            <!-- We use a free badge service for the counter. It updates every time the page loads! -->
+            <img src="https://api.visitorbadge.io/api/visitors?path=my-islamic-github-page&countColor=%23059669&labelColor=%23ecfdf5&label=Visitors" alt="Visitor Count">
+        </div>
+    </footer>
+
+    <!-- JavaScript to make the counter work -->
+    <script>
+        // Get the elements from the screen
+        const countDisplay = document.getElementById('countDisplay');
+        const tapBtn = document.getElementById('tapBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Starting number
+        let count = 0;
+
+        // When the TAP button is clicked
+        tapBtn.addEventListener('click', () => {
+            count++; // Add 1
+            countDisplay.innerText = count; // Update the screen
+            
+            // Give a tiny vibration on mobile phones for a nice feel!
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        });
+
+        // When the RESET button is clicked
+        resetBtn.addEventListener('click', () => {
+            count = 0; // Go back to 0
+            countDisplay.innerText = count; // Update the screen
+        });
+    </script>
+</body>
+</html>
