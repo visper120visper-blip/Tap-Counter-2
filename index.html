@@ -5,16 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- These are the Search Engine Tags (SEO) so your page pops up on Google -->
-    <meta name="description" content="A peaceful Islamic webpage for daily Dhikr (remembrance of Allah). Use our free online Tasbeeh counter.">
-    <meta name="keywords" content="Muslim, Islam, Dhikr, Tasbeeh, Counter, Prayer, Islamic Website, Subhanallah, Alhamdulillah, Allahu Akbar, Peace">
+    <meta name="description" content="A peaceful Islamic webpage for daily Dhikr and the 99 Names of Allah. Use our online Tasbeeh counter and explore Asma-ul-Husna.">
+    <meta name="keywords" content="Muslim, Islam, Dhikr, Tasbeeh, 99 Names of Allah, Asma-ul-Husna, Islamic Website, Subhanallah, Alhamdulillah, Allahu Akbar, Peace">
     <meta name="author" content="Your Name">
     
-    <title>Daily Dhikr | Islamic Tasbeeh</title>
+    <title>Daily Dhikr & 99 Names | Asma-ul-Husna</title>
 
-    <!-- Tailwind CSS to make the website look beautiful -->
+    <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Custom colors for our Islamic theme -->
     <script>
         tailwind.config = {
             theme: {
@@ -32,11 +31,16 @@
             }
         }
     </script>
+    <style>
+        .name-card:hover { transform: translateY(-5px); }
+        .arabic-font { font-family: "Amiri", serif; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
 </head>
-<body class="bg-emerald-50 text-gray-800 font-sans min-h-screen flex flex-col items-center justify-between p-4">
+<body class="bg-emerald-50 text-gray-800 font-sans min-h-screen flex flex-col items-center p-4">
 
     <!-- Header Section -->
-    <header class="text-center mt-10">
+    <header class="text-center mt-10 mb-8">
         <h1 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-2">
             As-salamu alaykum
         </h1>
@@ -45,80 +49,215 @@
         </p>
     </header>
 
-    <!-- Main Feature: Tasbeeh (Dhikr) Counter -->
-    <main class="flex-1 flex flex-col items-center justify-center w-full max-w-md my-10">
-        <div class="bg-white shadow-xl rounded-3xl p-8 w-full text-center border-t-4 border-emerald-600">
-            
-            <h2 class="text-2xl font-semibold text-gray-700 mb-6">Tasbeeh Counter</h2>
-            
-            <!-- What to say drop-down -->
-            <div class="mb-6">
-                <select id="dhikrType" class="w-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-lg rounded-lg focus:ring-emerald-600 focus:border-emerald-600 block p-2.5 text-center font-medium">
-                    <option value="Subhanallah">Subhanallah (سبحان الله)</option>
-                    <option value="Alhamdulillah">Alhamdulillah (الحمد لله)</option>
-                    <option value="Allahu Akbar">Allahu Akbar (الله أكبر)</option>
-                    <option value="Astaghfirullah">Astaghfirullah (أستغفر الله)</option>
-                </select>
-            </div>
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        
+        <!-- Left Column: Tasbeeh Counter -->
+        <div class="lg:col-span-1">
+            <div class="bg-white shadow-xl rounded-3xl p-8 text-center border-t-4 border-emerald-600 sticky top-8">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-6">Tasbeeh Counter</h2>
+                
+                <div class="mb-6">
+                    <select id="dhikrType" class="w-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-lg rounded-lg focus:ring-emerald-600 focus:border-emerald-600 block p-2.5 text-center font-medium">
+                        <option value="Subhanallah">Subhanallah (سبحان الله)</option>
+                        <option value="Alhamdulillah">Alhamdulillah (الحمد لله)</option>
+                        <option value="Allahu Akbar">Allahu Akbar (الله أكبر)</option>
+                        <option value="Astaghfirullah">Astaghfirullah (أستغفر الله)</option>
+                    </select>
+                </div>
 
-            <!-- The Number Display -->
-            <div class="bg-emerald-900 text-white text-6xl font-bold py-8 rounded-2xl mb-8 shadow-inner">
-                <span id="countDisplay">0</span>
-            </div>
+                <div class="bg-emerald-900 text-white text-6xl font-bold py-8 rounded-2xl mb-8 shadow-inner">
+                    <span id="countDisplay">0</span>
+                </div>
 
-            <!-- Buttons -->
-            <div class="flex flex-col items-center gap-4">
-                <!-- Big Tap Button -->
-                <button id="tapBtn" class="w-32 h-32 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-full shadow-lg transform transition active:scale-95 flex items-center justify-center text-3xl font-bold cursor-pointer">
-                    TAP
-                </button>
-
-                <!-- Reset Button -->
-                <button id="resetBtn" class="mt-4 px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-semibold transition">
-                    Reset Counter
-                </button>
+                <div class="flex flex-col items-center gap-4">
+                    <button id="tapBtn" class="w-32 h-32 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-full shadow-lg transform transition active:scale-95 flex items-center justify-center text-3xl font-bold cursor-pointer">
+                        TAP
+                    </button>
+                    <button id="resetBtn" class="mt-4 px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-semibold transition">
+                        Reset Counter
+                    </button>
+                </div>
             </div>
         </div>
-    </main>
+
+        <!-- Right Column: 99 Names of Allah -->
+        <div class="lg:col-span-2">
+            <div class="bg-white shadow-xl rounded-3xl p-6 border-t-4 border-emerald-600">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                    <h2 class="text-2xl font-semibold text-gray-700">Asma-ul-Husna (99 Names)</h2>
+                    <input type="text" id="nameSearch" placeholder="Search name or meaning..." class="px-4 py-2 border border-emerald-100 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-600 w-full md:w-64">
+                </div>
+                
+                <div id="namesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[700px] overflow-y-auto pr-2 custom-scrollbar">
+                    <!-- Names will be injected here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer with Visitor Count -->
-    <footer class="w-full text-center pb-6 flex flex-col items-center gap-4">
-        <p class="text-sm text-gray-500">May Allah accept your prayers.</p>
+    <footer class="w-full text-center py-10 flex flex-col items-center gap-4">
+        <p class="text-sm text-gray-500 italic">"Verily, in the remembrance of Allah do hearts find rest." (13:28)</p>
         
-        <!-- Visitor Counter Badge -->
         <div class="flex flex-col items-center bg-white p-3 rounded-xl shadow-sm border border-emerald-100">
             <span class="text-xs text-gray-500 font-bold mb-1 uppercase tracking-wider">Page Views</span>
-            <!-- We use a free badge service for the counter. It updates every time the page loads! -->
             <img src="https://api.visitorbadge.io/api/visitors?path=my-islamic-github-page&countColor=%23059669&labelColor=%23ecfdf5&label=Visitors" alt="Visitor Count">
         </div>
     </footer>
 
-    <!-- JavaScript to make the counter work -->
     <script>
-        // Get the elements from the screen
+        // --- TASBEEH COUNTER LOGIC ---
         const countDisplay = document.getElementById('countDisplay');
         const tapBtn = document.getElementById('tapBtn');
         const resetBtn = document.getElementById('resetBtn');
-        
-        // Starting number
         let count = 0;
 
-        // When the TAP button is clicked
         tapBtn.addEventListener('click', () => {
-            count++; // Add 1
-            countDisplay.innerText = count; // Update the screen
-            
-            // Give a tiny vibration on mobile phones for a nice feel!
-            if (navigator.vibrate) {
-                navigator.vibrate(50);
-            }
+            count++;
+            countDisplay.innerText = count;
+            if (navigator.vibrate) navigator.vibrate(50);
         });
 
-        // When the RESET button is clicked
         resetBtn.addEventListener('click', () => {
-            count = 0; // Go back to 0
-            countDisplay.innerText = count; // Update the screen
+            count = 0;
+            countDisplay.innerText = count;
         });
+
+        // --- 99 NAMES DATA ---
+        const allahNames = [
+            { ar: "الرَّحْمَنُ", en: "Ar-Rahman", mean: "The Most Merciful" },
+            { ar: "الرَّحِيمُ", en: "Ar-Raheem", mean: "The Bestower of Mercy" },
+            { ar: "الْمَلِكُ", en: "Al-Malik", mean: "The King" },
+            { ar: "الْقُدُّوسُ", en: "Al-Quddus", mean: "The Most Holy" },
+            { ar: "السَّلَامُ", en: "As-Salam", mean: "The Giver of Peace" },
+            { ar: "الْمُؤْمِنُ", en: "Al-Mu'min", mean: "The Giver of Belief" },
+            { ar: "الْمُهَيْمِنُ", en: "Al-Muhaymin", mean: "The Guardian" },
+            { ar: "الْعَزِيزُ", en: "Al-Aziz", mean: "The Almighty" },
+            { ar: "الْجَبَّارُ", en: "Al-Jabbar", mean: "The Compeller" },
+            { ar: "الْمُتَكَبِّرُ", en: "Al-Mutakabbir", mean: "The Supreme" },
+            { ar: "الْخَالِقُ", en: "Al-Khaliq", mean: "The Creator" },
+            { ar: "الْبَارِئُ", en: "Al-Bari", mean: "The Originator" },
+            { ar: "الْمُصَوِّرُ", en: "Al-Musawwir", mean: "The Fashioner" },
+            { ar: "الْغَفَّارُ", en: "Al-Ghaffar", mean: "The All-Forgiving" },
+            { ar: "الْقَهَّارُ", en: "Al-Qahhar", mean: "The Subduer" },
+            { ar: "الْوَهَّابُ", en: "Al-Wahhab", mean: "The Bestower" },
+            { ar: "الرَّزَّاقُ", en: "Ar-Razzaq", mean: "The Provider" },
+            { ar: "الْفَتَّاحُ", en: "Al-Fattah", mean: "The Opener" },
+            { ar: "الْعَلِيمُ", en: "Al-Alim", mean: "The All-Knowing" },
+            { ar: "الْقَابِضُ", en: "Al-Qabid", mean: "The Withholder" },
+            { ar: "الْبَاسِطُ", en: "Al-Basit", mean: "The Extender" },
+            { ar: "الْخَافِضُ", en: "Al-Khafid", mean: "The Reducer" },
+            { ar: "الرَّافِعُ", en: "Ar-Rafi", mean: "The Exalter" },
+            { ar: "الْمُعِزُّ", en: "Al-Mu'izz", mean: "The Bestower of Honor" },
+            { ar: "الْمُذِلُّ", en: "Al-Mudhill", mean: "The Humiliator" },
+            { ar: "السَّمِيعُ", en: "As-Sami", mean: "The All-Hearing" },
+            { ar: "الْبَصِيرُ", en: "Al-Basir", mean: "The All-Seeing" },
+            { ar: "الْحَكَمُ", en: "Al-Hakam", mean: "The Judge" },
+            { ar: "الْعَدْلُ", en: "Al-Adl", mean: "The Just" },
+            { ar: "اللَّطِيفُ", en: "Al-Latif", mean: "The Subtle One" },
+            { ar: "الْخَبِيرُ", en: "Al-Khabir", mean: "The All-Aware" },
+            { ar: "الْحَلِيمُ", en: "Al-Halim", mean: "The Forbearing" },
+            { ar: "الْعَظِيمُ", en: "Al-Azim", mean: "The Magnificent" },
+            { ar: "الْغَفُورُ", en: "Al-Ghafur", mean: "The Forgiver" },
+            { ar: "الشَّكُورُ", en: "Ash-Shakur", mean: "The Appreciative" },
+            { ar: "الْعَلِيُّ", en: "Al-Ali", mean: "The Most High" },
+            { ar: "الْكَبِيرُ", en: "Al-Kabir", mean: "The Most Great" },
+            { ar: "الْحَفِيظُ", en: "Al-Hafiz", mean: "The Preserver" },
+            { ar: "المُقِيتُ", en: "Al-Muqit", mean: "The Sustainer" },
+            { ar: "الْحَسِيبُ", en: "Al-Hasib", mean: "The Accounter" },
+            { ar: "الْجَلِيلُ", en: "Al-Jalil", mean: "The Majestic" },
+            { ar: "الْكَرِيمُ", en: "Al-Karim", mean: "The Generous" },
+            { ar: "الرَّقِيبُ", en: "Ar-Raqib", mean: "The Watchful" },
+            { ar: "الْمُجِيبُ", en: "Al-Mujib", mean: "The Responsive" },
+            { ar: "الْوَاسِعُ", en: "Al-Wasi", mean: "The All-Pervading" },
+            { ar: "الْحَكِيمُ", en: "Al-Hakim", mean: "The Wise" },
+            { ar: "الْوَدُودُ", en: "Al-Wadud", mean: "The Loving" },
+            { ar: "الْمَجِيدُ", en: "Al-Majid", mean: "The Glorious" },
+            { ar: "الْبَاعِثُ", en: "Al-Ba'ith", mean: "The Resurrector" },
+            { ar: "الشَّهِيدُ", en: "Ash-Shahid", mean: "The Witness" },
+            { ar: "الْحَقُّ", en: "Al-Haqq", mean: "The Truth" },
+            { ar: "الْوَكِيلُ", en: "Al-Wakil", mean: "The Trustee" },
+            { ar: "الْقَوِيُّ", en: "Al-Qawi", mean: "The Strong" },
+            { ar: "الْمَتِينُ", en: "Al-Matin", mean: "The Firm" },
+            { ar: "الْوَلِيُّ", en: "Al-Wali", mean: "The Protecting Friend" },
+            { ar: "الْحَمِيدُ", en: "Al-Hamid", mean: "The Praiseworthy" },
+            { ar: "الْمُحْصِي", en: "Al-Muhsi", mean: "The Counter" },
+            { ar: "الْمُبْدِئُ", en: "Al-Mubdi", mean: "The Originator" },
+            { ar: "الْمُعِيدُ", en: "Al-Mu'id", mean: "The Restorer" },
+            { ar: "الْمُحْيِي", en: "Al-Muhyi", mean: "The Giver of Life" },
+            { ar: "الْمُمِيتُ", en: "Al-Mumit", mean: "The Bringer of Death" },
+            { ar: "الْحَيُّ", en: "Al-Hayy", mean: "The Living" },
+            { ar: "الْقَيُّومُ", en: "Al-Qayyum", mean: "The Self-Subsisting" },
+            { ar: "الْوَاجِدُ", en: "Al-Wajid", mean: "The Finder" },
+            { ar: "الْمَاجِدُ", en: "Al-Majid", mean: "The Noble" },
+            { ar: "الْوَاحِدُ", en: "Al-Wahid", mean: "The Unique" },
+            { ar: "الأَحَدُ", en: "Al-Ahad", mean: "The One" },
+            { ar: "الصَّمَدُ", en: "As-Samad", mean: "The Eternal" },
+            { ar: "الْقَادِرُ", en: "Al-Qadir", mean: "The Able" },
+            { ar: "الْمُقْتَدِرُ", en: "Al-Muqtadir", mean: "The Powerful" },
+            { ar: "الْمُقَدِّمُ", en: "Al-Muqaddim", mean: "The Expediter" },
+            { ar: "الْمُؤَخِّرُ", en: "Al-Mu'akhkhir", mean: "The Delayer" },
+            { ar: "الأوَّلُ", en: "Al-Awwal", mean: "The First" },
+            { ar: "الآخِرُ", en: "Al-Akhir", mean: "The Last" },
+            { ar: "الظَّاهِرُ", en: "Az-Zahir", mean: "The Manifest" },
+            { ar: "الْبَاطِنُ", en: "Al-Batin", mean: "The Hidden" },
+            { ar: "الْوَالِي", en: "Al-Wali", mean: "The Governor" },
+            { ar: "الْمُتَعَالِي", en: "Al-Muta'ali", mean: "The Most Exalted" },
+            { ar: "الْبَرُّ", en: "Al-Barr", mean: "The Source of All Goodness" },
+            { ar: "التَّوَّابُ", en: "At-Tawwab", mean: "The Accepter of Repentance" },
+            { ar: "الْمُنْتَقِمُ", en: "Al-Muntaqim", mean: "The Avenger" },
+            { ar: "العَفُوُّ", en: "Al-Afuww", mean: "The Pardoner" },
+            { ar: "الرَّؤُوفُ", en: "Ar-Ra'uf", mean: "The Compassionate" },
+            { ar: "مَالِكُ الْمُلْكِ", en: "Malik-ul-Mulk", mean: "The Owner of All" },
+            { ar: "ذُو الْجَلَالِ وَالْإِكْرَامِ", en: "Dhul-Jalali wal-Ikram", mean: "The Lord of Majesty and Generosity" },
+            { ar: "الْمُقْسِطُ", en: "Al-Muqsit", mean: "The Equitable" },
+            { ar: "الْجَامِعُ", en: "Al-Jami", mean: "The Gatherer" },
+            { ar: "الْغَنِيُّ", en: "Al-Ghani", mean: "The Self-Sufficient" },
+            { ar: "الْمُغْنِي", en: "Al-Mughni", mean: "The Enricher" },
+            { ar: "الْمَانِعُ", en: "Al-Mani", mean: "The Preventer" },
+            { ar: "الضَّارُّ", en: "Ad-Darr", mean: "The Distresser" },
+            { ar: "النَّافِعُ", en: "An-Nafi", mean: "The Propitious" },
+            { ar: "النُّورُ", en: "An-Nur", mean: "The Light" },
+            { ar: "الْهَادِي", en: "Al-Hadi", mean: "The Guide" },
+            { ar: "الْبَدِيعُ", en: "Al-Badi", mean: "The Incomparable" },
+            { ar: "الْبَاقِي", en: "Al-Baqi", mean: "The Everlasting" },
+            { ar: "الْوَارِثُ", en: "Al-Warith", mean: "The Supreme Inheritor" },
+            { ar: "الرَّشِيدُ", en: "Ar-Rashid", mean: "The Guide to the Right Path" },
+            { ar: "الصَّبُورُ", en: "As-Sabur", mean: "The Patient" }
+        ];
+
+        const namesGrid = document.getElementById('namesGrid');
+        const nameSearch = document.getElementById('nameSearch');
+
+        function renderNames(filter = "") {
+            namesGrid.innerHTML = "";
+            const filtered = allahNames.filter(n => 
+                n.en.toLowerCase().includes(filter.toLowerCase()) || 
+                n.mean.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filtered.forEach(name => {
+                const card = document.createElement('div');
+                card.className = "name-card bg-emerald-50 p-4 rounded-2xl border border-emerald-100 transition flex justify-between items-center";
+                card.innerHTML = `
+                    <div class="text-left">
+                        <div class="text-emerald-900 font-bold text-lg">${name.en}</div>
+                        <div class="text-emerald-600 text-sm font-medium">${name.mean}</div>
+                    </div>
+                    <div class="arabic-font text-2xl text-emerald-800 font-bold text-right">${name.ar}</div>
+                `;
+                namesGrid.appendChild(card);
+            });
+            
+            if (filtered.length === 0) {
+                namesGrid.innerHTML = `<p class="text-center text-gray-400 py-10 w-full col-span-2">No names found matching your search.</p>`;
+            }
+        }
+
+        nameSearch.addEventListener('input', (e) => renderNames(e.target.value));
+
+        // Initial render
+        renderNames();
     </script>
 </body>
 </html>
